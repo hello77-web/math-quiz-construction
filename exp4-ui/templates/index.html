@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}加减法口算练习 - 主页{% endblock %}
+
+{% block content %}
+<!-- 标题卡片 -->
+<div class="card header-card">
+    <h1 class="main-title">100以内加减法口算练习</h1>
+    <p class="subtitle">实验4：用户交互的软件构造 | 状态机控制 | 前后端分离 | 即时批改</p>
+</div>
+
+<!-- 功能导航菜单 -->
+<div class="nav-menu-home">
+    <a href="/generate" class="menu-card">
+        <div class="menu-icon">&#128202;</div>
+        <h3>生成练习题</h3>
+        <p>选择类型和数量，生成口算练习题，支持CSV下载</p>
+    </a>
+    <a href="/practice" class="menu-card">
+        <div class="menu-icon">&#9997;</div>
+        <h3>交互练习</h3>
+        <p>逐题作答，即时批改反馈，进度追踪，自动评分</p>
+    </a>
+    <a href="/result" class="menu-card">
+        <div class="menu-icon">&#128200;</div>
+        <h3>查看成绩</h3>
+        <p>查询练习成绩，回顾错题，查看详细评分统计</p>
+    </a>
+</div>
+
+<!-- 软件构造说明 -->
+<div class="card" style="margin-top: 12px;">
+    <h2 class="section-title">软件构造要素</h2>
+    <table class="result-table" style="margin-top: 12px;">
+        <tr>
+            <th>要素</th><th>实现</th>
+        </tr>
+        <tr>
+            <td><strong>程序入口</strong></td>
+            <td>单一入口 app.py（5004端口）</td>
+        </tr>
+        <tr>
+            <td><strong>状态机控制</strong></td>
+            <td>MenuController 管理 MAIN→GENERATE→PRACTICE→RESULT 状态流转</td>
+        </tr>
+        <tr>
+            <td><strong>交互设计</strong></td>
+            <td>自动聚焦、回车提交、进度条、对错动画反馈</td>
+        </tr>
+        <tr>
+            <td><strong>设计模式</strong></td>
+            <td>策略模式、迭代器模式、状态机模式、依赖注入</td>
+        </tr>
+        <tr>
+            <td><strong>表驱动编程</strong></td>
+            <td>dict映射练习类型到策略实例</td>
+        </tr>
+        <tr>
+            <td><strong>契约式编程</strong></td>
+            <td>assert前置/后置条件检查</td>
+        </tr>
+        <tr>
+            <td><strong>防御性编程</strong></td>
+            <td>输入验证、异常处理、边界检查</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}

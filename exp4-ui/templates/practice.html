@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}交互练习 - 加减法口算练习{% endblock %}
+
+{% block content %}
+<!-- 标题卡片 -->
+<div class="card header-card">
+    <h1 class="main-title">交互练习</h1>
+    <p class="subtitle">逐题作答 | 即时批改 | 进度追踪 | 自动评分</p>
+</div>
+
+<!-- 练习设置面板 -->
+<div id="setup-panel" class="card control-panel">
+    <h2 class="section-title">练习设置</h2>
+    <div class="control-row">
+        <div class="control-group">
+            <label for="practice-type">练习类型：</label>
+            <select id="practice-type" class="select-input">
+                <option value="mix" selected>加减混合练习</option>
+                <option value="add">加法练习</option>
+                <option value="sub">减法练习</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="question-count">题目数量：</label>
+            <select id="question-count" class="select-input">
+                <option value="5">5道</option>
+                <option value="10" selected>10道</option>
+                <option value="20">20道</option>
+                <option value="50">50道</option>
+            </select>
+        </div>
+    </div>
+    <div class="control-row" style="margin-top: 16px;">
+        <button class="btn btn-primary" id="btn-start" onclick="startNewPractice()">
+            开始练习
+        </button>
+    </div>
+</div>
+
+<!-- 练习进行中面板 -->
+<div id="practice-panel" class="card" style="display:none;">
+    <!-- 进度条 -->
+    <div class="progress-container">
+        <div class="progress-info">
+            <span id="progress-text">0/0</span>
+            <span id="score-display"></span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+    </div>
+
+    <!-- 当前题目 -->
+    <div class="question-display" id="question-display">
+        <div class="question-number" id="question-number"></div>
+        <div class="question-text" id="question-text"></div>
+    </div>
+
+    <!-- 答案输入区 -->
+    <div class="answer-area">
+        <input type="number" id="answer-input" class="answer-input-large"
+               placeholder="输入答案" autofocus autocomplete="off">
+        <button class="btn btn-primary" id="btn-submit" onclick="submitAnswer()">
+            确认提交
+        </button>
+    </div>
+
+    <!-- 反馈区 -->
+    <div id="feedback-area" class="feedback-area" style="display:none;">
+        <div id="feedback-content"></div>
+    </div>
+</div>
+
+<!-- 练习完成面板 -->
+<div id="completion-panel" class="card" style="display:none;">
+    <div class="result-header">
+        <div class="result-icon" id="result-icon"></div>
+        <div class="result-score" id="final-score"></div>
+        <div class="result-grade" id="final-grade"></div>
+    </div>
+    <div class="result-stats" id="completion-stats"></div>
+    <div class="result-details" id="completion-details"></div>
+    <div class="control-row" style="justify-content: center; margin-top: 20px;">
+        <button class="btn btn-primary" onclick="restartPractice()">重新练习</button>
+        <a href="/generate" class="btn btn-secondary" style="text-decoration:none;">返回生成页面</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/practice.js') }}"></script>
+{% endblock %}

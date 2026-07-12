@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}移动端练习 - 口算练习系统{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="mobile-container">
+    <div class="mobile-header">
+        <h2>口算练习</h2>
+        <p class="mobile-subtitle">移动端练习（响应式设计）</p>
+    </div>
+
+    <div id="mobileSetup" class="mobile-card">
+        <div class="mobile-form">
+            <select id="mTypeSelect" class="mobile-input">
+                {% for t in types %}
+                <option value="{{ t.value }}">{{ t.name }}</option>
+                {% endfor %}
+            </select>
+            <select id="mCountSelect" class="mobile-input">
+                <option value="10">10题</option>
+                <option value="20">20题</option>
+            </select>
+            <button onclick="startMobilePractice()" class="mobile-btn">开始练习</button>
+        </div>
+    </div>
+
+    <div id="mobilePractice" style="display:none;">
+        <div class="mobile-progress">
+            <div class="mobile-progress-bar" id="mProgressFill"></div>
+        </div>
+        <div class="mobile-question-info">
+            第 <span id="mCurrentIndex">1</span> / <span id="mTotalCount">10</span> 题
+        </div>
+        <div class="mobile-question" id="mQuestionDisplay"></div>
+        <div class="mobile-answer-row">
+            <input type="number" id="mAnswerInput" class="mobile-answer-input" placeholder="答案" inputmode="numeric">
+            <button onclick="submitMobileAnswer()" class="mobile-btn">提交</button>
+        </div>
+        <div id="mFeedback" class="mobile-feedback"></div>
+    </div>
+
+    <div id="mobileResult" style="display:none;">
+        <div class="mobile-result-card">
+            <h3>练习完成</h3>
+            <div class="mobile-score" id="mScore">0</div>
+            <div class="mobile-score-label">得分</div>
+            <div class="mobile-stats">
+                <span class="mobile-stat-correct">正确 <b id="mCorrect">0</b></span>
+                <span class="mobile-stat-wrong">错误 <b id="mWrong">0</b></span>
+            </div>
+            <div id="mGrade" class="mobile-grade"></div>
+            <button onclick="resetMobile()" class="mobile-btn">再练一次</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/mobile.js') }}"></script>
+{% endblock %}

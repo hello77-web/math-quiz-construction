@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>加减法口算练习 - 实验5 软件重构</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>加减法口算练习系统</h1>
+            <p class="subtitle">实验5：软件重构与交付</p>
+            <nav class="nav-bar">
+                <a href="/" class="nav-link">主页</a>
+                <a href="/generate" class="nav-link">生成练习</a>
+                <a href="/practice" class="nav-link">交互练习</a>
+                <a href="/result" class="nav-link">查看成绩</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>功能菜单</h2>
+                <p class="info">本系统经过软件重构，采用接口抽象、工厂模式、策略模式等设计模式。</p>
+                <div class="menu-grid">
+                    <a href="/generate" class="menu-item">
+                        <div class="menu-icon">📝</div>
+                        <div class="menu-title">生成练习题</div>
+                        <div class="menu-desc">选择类型和数量，生成口算题目</div>
+                    </a>
+                    <a href="/practice" class="menu-item">
+                        <div class="menu-icon">✏️</div>
+                        <div class="menu-title">交互练习</div>
+                        <div class="menu-desc">逐题作答，即时批改反馈</div>
+                    </a>
+                    <a href="/result" class="menu-item">
+                        <div class="menu-icon">📊</div>
+                        <div class="menu-title">查看成绩</div>
+                        <div class="menu-desc">查看练习结果和统计</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card refactor-info">
+                <h2>重构特性</h2>
+                <ul class="feature-list">
+                    <li><strong>提取接口</strong>：IExerciseService, IGradingService (ABC抽象基类)</li>
+                    <li><strong>工厂模式</strong>：ServiceFactory 集中创建服务对象</li>
+                    <li><strong>参数对象</strong>：GenerateRequest 封装生成参数</li>
+                    <li><strong>多态替代条件</strong>：OperationType 枚举 + 策略模式</li>
+                    <li><strong>提取方法</strong>：大方法拆分为小方法</li>
+                    <li><strong>引入配置</strong>：AppConfig 替代硬编码</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>软件构造课程 - 实验5：软件重构与交付 | 端口5005</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}图表展示 - 口算练习系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>图表展示</h2>
+    <p class="subtitle">使用Canvas API绘制柱状图和饼图，直观展示练习结果</p>
+</div>
+
+<div class="card">
+    <h3>各题正确率（柱状图）</h3>
+    <canvas id="barChart" width="900" height="350"></canvas>
+</div>
+
+<div class="chart-row">
+    <div class="card chart-half">
+        <h3>整体正确率（饼图）</h3>
+        <canvas id="pieChart" width="350" height="350"></canvas>
+    </div>
+    <div class="card chart-half">
+        <h3>运算类型对比（柱状图）</h3>
+        <canvas id="operatorChart" width="350" height="350"></canvas>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+{% endblock %}

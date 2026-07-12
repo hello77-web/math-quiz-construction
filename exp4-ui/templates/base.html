@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}加减法口算练习{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-logo">软件构造课程</span>
+            <div class="nav-menu">
+                <a href="/" class="nav-link {{ 'active' if state == 'main' }}">主页</a>
+                <a href="/generate" class="nav-link {{ 'active' if state == 'generate' }}">生成练习</a>
+                <a href="/practice" class="nav-link {{ 'active' if state == 'practice' }}">交互练习</a>
+                <a href="/result" class="nav-link {{ 'active' if state == 'result' }}">查看成绩</a>
+            </div>
+            <span class="nav-subtitle">实验4：用户交互的软件构造</span>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>软件构造课程 - 实验4：用户交互的软件构造 | 状态机控制 | 前后端分离</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

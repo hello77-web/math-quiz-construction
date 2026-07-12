@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}统计分析 - 口算练习系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>统计分析</h2>
+    <p class="subtitle">从同学答题记录中发现错误较多的题目，总结普遍存在的问题</p>
+</div>
+
+<div class="stats-grid" id="overviewStats">
+    <div class="stat-card"><div class="stat-number">-</div><div class="stat-label">学生</div></div>
+    <div class="stat-card"><div class="stat-number">-</div><div class="stat-label">题目</div></div>
+    <div class="stat-card"><div class="stat-number">-</div><div class="stat-label">答题记录</div></div>
+    <div class="stat-card"><div class="stat-number">-</div><div class="stat-label">平均分</div></div>
+</div>
+
+<div class="card">
+    <h3>错误率最高的题目（普遍存在的问题）</h3>
+    <table class="table" id="errorRateTable">
+        <thead>
+            <tr>
+                <th>排名</th>
+                <th>题目</th>
+                <th>正确答案</th>
+                <th>答题次数</th>
+                <th>错误次数</th>
+                <th>错误率</th>
+            </tr>
+        </thead>
+        <tbody id="errorRateBody">
+            <tr><td colspan="6" class="loading">加载中...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h3>成绩排名</h3>
+    <table class="table" id="rankingTable">
+        <thead>
+            <tr>
+                <th>排名</th>
+                <th>姓名</th>
+                <th>班级</th>
+                <th>练习次数</th>
+                <th>平均分</th>
+                <th>最高分</th>
+                <th>最低分</th>
+            </tr>
+        </thead>
+        <tbody id="rankingBody">
+            <tr><td colspan="7" class="loading">加载中...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h3>运算类型正确率对比</h3>
+    <div id="operatorStats" class="operator-stats"></div>
+</div>
+
+<div class="card">
+    <h3>班级平均分统计</h3>
+    <table class="table" id="classTable">
+        <thead>
+            <tr>
+                <th>班级</th>
+                <th>学生数</th>
+                <th>平均分</th>
+                <th>总答题数</th>
+            </tr>
+        </thead>
+        <tbody id="classBody">
+            <tr><td colspan="4" class="loading">加载中...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h3>学生成绩趋势查询</h3>
+    <div class="form-row">
+        <select id="trendStudentSelect" class="input">
+            <option value="">-- 选择学生 --</option>
+        </select>
+        <button onclick="loadTrend()" class="btn btn-primary">查询趋势</button>
+    </div>
+    <div id="trendArea" style="margin-top: 20px;"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/statistics.js') }}"></script>
+{% endblock %}

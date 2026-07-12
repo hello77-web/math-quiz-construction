@@ -1,0 +1,299 @@
+/* ========================================
+   实验1：模块化软件构造 - 样式表
+   现代化卡片式布局 | 渐变色 | 圆角 | 阴影
+   ======================================== */
+
+/* --- 全局重置与基础设置 --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* --- 导航栏 --- */
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.nav-subtitle {
+    font-size: 0.95rem;
+    color: #666;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+}
+
+/* --- 主容器 --- */
+.main-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* --- 卡片通用样式 --- */
+.card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* --- 标题卡片 --- */
+.header-card {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(240,240,255,0.97));
+}
+
+.main-title {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #888;
+}
+
+/* --- 控制面板 --- */
+.control-panel {
+    background: rgba(255, 255, 255, 0.98);
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.control-group label {
+    font-weight: 600;
+    color: #555;
+    white-space: nowrap;
+}
+
+.select-input {
+    padding: 10px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    color: #333;
+    background: #fafafa;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+.select-input:focus {
+    border-color: #667eea;
+}
+
+/* --- 按钮样式 --- */
+.btn {
+    padding: 11px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+}
+
+.btn-icon {
+    font-size: 1.1rem;
+}
+
+/* --- 状态栏 --- */
+.status-bar {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    color: #667eea;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* --- 练习题展示区 --- */
+.exercise-container {
+    min-height: 300px;
+}
+
+.placeholder {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 16px;
+    padding: 80px 20px;
+    text-align: center;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.placeholder-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    opacity: 0.6;
+}
+
+.placeholder p {
+    font-size: 1.1rem;
+    color: #999;
+}
+
+/* --- 题目表格 --- */
+.exercise-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 8px;
+}
+
+.exercise-table td {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s ease;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.exercise-table td:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+    background: linear-gradient(135deg, #f8f9ff, #fff);
+}
+
+.exercise-table td.answer-shown {
+    color: #667eea;
+    font-weight: 700;
+}
+
+.exercise-table td.answer-hidden {
+    color: #333;
+}
+
+.answer-value {
+    color: #f5576c;
+    font-weight: 700;
+}
+
+/* --- 底部信息条 --- */
+.summary-bar {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin-top: 16px;
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* --- 页脚 --- */
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* --- 响应式设计 --- */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 1.4rem;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .control-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .control-group {
+        justify-content: center;
+    }
+
+    .exercise-table td {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+    }
+}

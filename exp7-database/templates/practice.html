@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}在线练习 - 口算练习系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>在线练习</h2>
+    <div class="form-row">
+        <select id="studentSelect" class="input">
+            <option value="">-- 选择学生 --</option>
+            {% for s in students %}
+            <option value="{{ s.id }}" {% if request.args.get('student_id') == s.id|string %}selected{% endif %}>
+                {{ s.name }} ({{ s.class_name }})
+            </option>
+            {% endfor %}
+        </select>
+        <select id="typeSelect" class="input">
+            {% for t in types %}
+            <option value="{{ t.value }}">{{ t.name }}</option>
+            {% endfor %}
+        </select>
+        <select id="countSelect" class="input">
+            <option value="10">10题</option>
+            <option value="20">20题</option>
+            <option value="30">30题</option>
+        </select>
+        <button onclick="startPractice()" class="btn btn-primary">开始练习</button>
+    </div>
+</div>
+
+<div id="practiceArea" style="display:none;">
+    <div class="card">
+        <div class="practice-header">
+            <h3>第 <span id="currentIndex">1</span> / <span id="totalCount">10</span> 题</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+        <div class="question-display" id="questionDisplay"></div>
+        <div class="answer-row">
+            <input type="number" id="answerInput" class="input answer-input" placeholder="输入答案" autofocus>
+            <button onclick="submitAnswer()" class="btn btn-primary">提交</button>
+        </div>
+        <div id="feedback" class="feedback"></div>
+    </div>
+</div>
+
+<div id="resultArea" style="display:none;">
+    <div class="card result-card">
+        <h2>练习结果</h2>
+        <div class="result-grid">
+            <div class="result-stat">
+                <div class="stat-number" id="resultScore">0</div>
+                <div class="stat-label">得分</div>
+            </div>
+            <div class="result-stat">
+                <div class="stat-number" id="resultCorrect">0</div>
+                <div class="stat-label">正确</div>
+            </div>
+            <div class="result-stat">
+                <div class="stat-number" id="resultWrong">0</div>
+                <div class="stat-label">错误</div>
+            </div>
+        </div>
+        <div id="resultGrade" class="result-grade"></div>
+        <div id="wrongAnswers" class="wrong-list"></div>
+        <div class="form-row">
+            <button onclick="startPractice()" class="btn btn-primary">再练一次</button>
+            <a href="{{ url_for('statistics') }}" class="btn">查看统计</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/practice.js') }}"></script>
+{% endblock %}

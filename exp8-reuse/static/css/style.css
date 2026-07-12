@@ -1,0 +1,431 @@
+/* ============================================================
+   实验8：基于复用的软件构造 - 主样式表
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ==================== 导航栏 ==================== */
+.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-brand a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.nav-links a.active {
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+/* ==================== 容器 ==================== */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+/* ==================== 卡片 ==================== */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h2, .card h3 {
+    margin-bottom: 16px;
+    color: #1a1a2e;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* ==================== 英雄区 ==================== */
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    color: #fff;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.hero .subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==================== 功能卡片 ==================== */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.feature-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.feature-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    margin-bottom: 8px;
+}
+
+.feature-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* ==================== 设计模式展示 ==================== */
+.pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 16px;
+}
+
+.pattern-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.pattern-card h3 {
+    color: #667eea;
+}
+
+.pattern-card pre {
+    background: #1a1a2e;
+    color: #a5d6ff;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+.pattern-card code {
+    font-family: 'Courier New', monospace;
+}
+
+/* ==================== 格式列表 ==================== */
+.format-list {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.format-item {
+    background: #f0f2f5;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.format-name {
+    font-weight: 600;
+}
+
+.format-ext {
+    color: #888;
+    font-size: 13px;
+}
+
+/* ==================== 导出格式卡片 ==================== */
+.format-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.format-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.format-card:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.format-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.format-card h4 {
+    margin-bottom: 4px;
+}
+
+.format-card .format-ext {
+    display: block;
+    margin-bottom: 12px;
+    color: #999;
+}
+
+/* ==================== 表单 ==================== */
+.form-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.form-row label {
+    font-weight: 600;
+    color: #555;
+    white-space: nowrap;
+}
+
+.input {
+    padding: 10px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    flex: 1;
+    min-width: 120px;
+    transition: border-color 0.2s;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* ==================== 按钮 ==================== */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    background: #e0e0e0;
+    color: #333;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #d0d0d0;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+/* ==================== 练习区域 ==================== */
+.practice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 200px;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.3s;
+}
+
+.question-display {
+    font-size: 36px;
+    text-align: center;
+    padding: 40px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.answer-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.answer-input {
+    max-width: 200px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.feedback {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 18px;
+    min-height: 28px;
+}
+
+.feedback.correct { color: #38a169; }
+.feedback.wrong { color: #e53e3e; }
+
+/* ==================== 结果区域 ==================== */
+.result-card {
+    text-align: center;
+}
+
+.result-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 24px 0;
+}
+
+.result-stat .stat-number {
+    font-size: 40px;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 14px;
+}
+
+.result-grade {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.wrong-list {
+    text-align: left;
+    margin: 20px 0;
+}
+
+.wrong-list h4 {
+    margin-bottom: 8px;
+    color: #e53e3e;
+}
+
+.wrong-item {
+    padding: 8px 12px;
+    background: #fff5f5;
+    border-left: 3px solid #e53e3e;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* ==================== 消息 ==================== */
+.success { color: #38a169; }
+.error { color: #e53e3e; }
+.loading { text-align: center; color: #999; padding: 20px; }
+
+/* ==================== 图表区域 ==================== */
+.chart-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.chart-half {
+    flex: 1;
+    min-width: 350px;
+}
+
+canvas {
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ==================== 页脚 ==================== */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+    font-size: 13px;
+}

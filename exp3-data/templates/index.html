@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验3：数据处理的软件构造 - 加减法口算练习</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-title">软件构造课程</span>
+            <span class="nav-subtitle">实验3：数据处理的软件构造</span>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+        <!-- 标题卡片 -->
+        <div class="card header-card">
+            <h1 class="main-title">100以内加减法口算练习</h1>
+            <p class="subtitle">CSV数据存储 | 自动判题 | 表驱动 | 契约式编程 | 防御性编程</p>
+        </div>
+
+        <!-- 功能选择标签 -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('generate')">生成练习</button>
+            <button class="tab-btn" onclick="switchTab('upload')">上传判题</button>
+            <button class="tab-btn" onclick="switchTab('batch')">在线答题</button>
+        </div>
+
+        <!-- 生成练习题面板 -->
+        <div id="tab-generate" class="tab-panel active">
+            <div class="card control-panel">
+                <h2 class="section-title">生成练习题</h2>
+                <div class="control-row">
+                    <div class="control-group">
+                        <label for="practice-type">练习类型：</label>
+                        <select id="practice-type" class="select-input">
+                            <option value="mix" selected>加减混合练习</option>
+                            <option value="add">加法练习</option>
+                            <option value="sub">减法练习</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="question-count">题目数量：</label>
+                        <select id="question-count" class="select-input">
+                            <option value="10">10道</option>
+                            <option value="20" selected>20道</option>
+                            <option value="50">50道</option>
+                            <option value="100">100道</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="control-row" style="margin-top: 16px;">
+                    <button class="btn btn-primary" onclick="generateExercise()">
+                        生成练习题
+                    </button>
+                    <button class="btn btn-secondary" id="btn-download" onclick="downloadCSV()" style="display:none;">
+                        下载CSV文件
+                    </button>
+                </div>
+            </div>
+
+            <div id="exercise-container" class="exercise-container">
+                <div class="placeholder">
+                    <div class="placeholder-icon">&#128202;</div>
+                    <p>选择练习类型和数量，点击"生成练习题"</p>
+                    <p class="placeholder-hint">生成后可下载CSV文件</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 上传判题面板 -->
+        <div id="tab-upload" class="tab-panel">
+            <div class="card control-panel">
+                <h2 class="section-title">上传CSV判题</h2>
+                <p class="section-desc">上传包含题目和答案的CSV文件，自动判题打分</p>
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-placeholder">
+                        <div class="upload-icon">&#128229;</div>
+                        <p>点击选择CSV文件或拖拽到此处</p>
+                        <p class="placeholder-hint">支持5列（题目）和7列（含答案）格式</p>
+                    </div>
+                    <input type="file" id="file-input" accept=".csv" onchange="handleFileSelect(event)" style="display:none;">
+                </div>
+                <div id="file-info" style="display:none; margin-top:12px;"></div>
+                <button class="btn btn-primary" id="btn-grade" onclick="uploadAndGrade()" style="display:none;">
+                    开始判题
+                </button>
+
+                <!-- 上传进度 -->
+                <div id="upload-progress" class="progress-bar" style="display:none;">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="result-container" class="result-container" style="display:none;"></div>
+        </div>
+
+        <!-- 在线答题面板 -->
+        <div id="tab-batch" class="tab-panel">
+            <div class="card control-panel">
+                <h2 class="section-title">在线答题</h2>
+                <p class="section-desc">先在"生成练习"标签生成题目，然后在此填入答案</p>
+                <div class="control-row" style="margin-top: 12px;">
+                    <button class="btn btn-primary" id="btn-online-grade" onclick="onlineGrade()">
+                        提交答案并判题
+                    </button>
+                </div>
+            </div>
+            <div id="online-answer-area"></div>
+            <div id="online-result-container" class="result-container" style="display:none;"></div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>软件构造课程 - 实验3：数据处理的软件构造 &copy; 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交互练习 - 实验5</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>交互练习</h1>
+            <nav class="nav-bar">
+                <a href="/" class="nav-link">主页</a>
+                <a href="/generate" class="nav-link">生成练习</a>
+                <a href="/practice" class="nav-link active">交互练习</a>
+                <a href="/result" class="nav-link">查看成绩</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="card" id="setup-card">
+                <h2>开始练习</h2>
+                <div class="form-group">
+                    <label for="p-type">运算类型：</label>
+                    <select id="p-type" class="select">
+                        <option value="add">加法练习</option>
+                        <option value="sub">减法练习</option>
+                        <option value="mix" selected>加减混合练习</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="p-count">题目数量：</label>
+                    <input type="number" id="p-count" class="input" value="10" min="1" max="200">
+                </div>
+                <button id="btn-start" class="btn btn-primary">开始练习</button>
+            </div>
+
+            <div class="card" id="practice-card" style="display:none;">
+                <div class="progress-bar-container">
+                    <div class="progress-info">
+                        <span id="progress-text">0/0</span>
+                        <span id="score-text">正确: 0 | 错误: 0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div class="question-display">
+                    <div class="question-number" id="q-number">第 1 题</div>
+                    <div class="question-content" id="q-content">— + — = </div>
+                </div>
+
+                <div class="answer-area">
+                    <input type="number" id="answer-input" class="answer-input" placeholder="输入答案" autofocus>
+                    <button id="btn-submit" class="btn btn-primary btn-large">提交</button>
+                </div>
+
+                <div id="feedback" class="feedback"></div>
+            </div>
+
+            <div class="card" id="finish-card" style="display:none;">
+                <h2>练习完成！</h2>
+                <div id="finish-summary"></div>
+                <div class="form-actions">
+                    <a href="/result" class="btn btn-success" id="btn-view-result">查看成绩</a>
+                    <button id="btn-restart" class="btn btn-primary">再练一次</button>
+                </div>
+            </div>
+
+            <div id="error-msg" class="error-msg" style="display:none;"></div>
+        </main>
+
+        <footer>
+            <p>软件构造课程 - 实验5：软件重构与交付</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/practice.js') }}"></script>
+</body>
+</html>

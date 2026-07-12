@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}生成练习题 - 加减法口算练习{% endblock %}
+
+{% block content %}
+<!-- 标题卡片 -->
+<div class="card header-card">
+    <h1 class="main-title">生成练习题</h1>
+    <p class="subtitle">选择类型和数量，生成口算练习题 | CSV下载 | 开始交互练习</p>
+</div>
+
+<!-- 控制面板 -->
+<div class="card control-panel">
+    <div class="control-row">
+        <div class="control-group">
+            <label for="practice-type">练习类型：</label>
+            <select id="practice-type" class="select-input">
+                <option value="mix" selected>加减混合练习</option>
+                <option value="add">加法练习</option>
+                <option value="sub">减法练习</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="question-count">题目数量：</label>
+            <select id="question-count" class="select-input">
+                <option value="10">10道</option>
+                <option value="20" selected>20道</option>
+                <option value="50">50道</option>
+                <option value="100">100道</option>
+            </select>
+        </div>
+    </div>
+    <div class="control-row" style="margin-top: 16px;">
+        <button class="btn btn-primary" id="btn-generate" onclick="generateExercise()">
+            生成练习题
+        </button>
+        <button class="btn btn-secondary" id="btn-download" onclick="downloadCSV()" style="display:none;">
+            下载CSV
+        </button>
+        <button class="btn btn-success" id="btn-start-practice" onclick="startPractice()" style="display:none;">
+            开始交互练习
+        </button>
+    </div>
+</div>
+
+<!-- 题目展示区 -->
+<div id="exercise-container" class="exercise-container">
+    <div class="placeholder">
+        <div class="placeholder-icon">&#128202;</div>
+        <p>选择练习类型和数量，点击"生成练习题"</p>
+        <p class="placeholder-hint">生成后可下载CSV或开始交互练习</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/generate.js') }}"></script>
+{% endblock %}

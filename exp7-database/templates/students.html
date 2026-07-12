@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}学生管理 - 口算练习系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>学生管理</h2>
+    <div class="form-row">
+        <input type="text" id="newName" placeholder="学生姓名" class="input">
+        <input type="text" id="newClass" placeholder="班级" class="input">
+        <button onclick="addStudent()" class="btn btn-primary">添加学生</button>
+    </div>
+    <div id="addMsg" class="msg"></div>
+</div>
+
+<div class="card">
+    <h3>学生列表</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>姓名</th>
+                <th>班级</th>
+                <th>注册时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.class_name }}</td>
+                <td>{{ s.created_at }}</td>
+                <td>
+                    <button onclick="viewStats({{ s.id }})" class="btn btn-sm">查看记录</button>
+                    <button onclick="deleteStudent({{ s.id }})" class="btn btn-sm btn-danger">删除</button>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not students %}
+            <tr><td colspan="5" class="loading">暂无学生数据</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<div id="statsModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>学生使用记录</h3>
+            <button onclick="closeModal()" class="btn btn-sm">关闭</button>
+        </div>
+        <div id="statsContent"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/students.js') }}"></script>
+{% endblock %}

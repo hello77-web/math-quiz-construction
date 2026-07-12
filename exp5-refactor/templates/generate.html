@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生成练习题 - 实验5</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>生成练习题</h1>
+            <nav class="nav-bar">
+                <a href="/" class="nav-link">主页</a>
+                <a href="/generate" class="nav-link active">生成练习</a>
+                <a href="/practice" class="nav-link">交互练习</a>
+                <a href="/result" class="nav-link">查看成绩</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>练习设置</h2>
+                <div class="form-group">
+                    <label for="type">运算类型：</label>
+                    <select id="type" class="select">
+                        {% for t in types %}
+                        <option value="{{ t.value }}">{{ t.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="count">题目数量：</label>
+                    <input type="number" id="count" class="input" value="20" min="1" max="200">
+                </div>
+                <div class="form-actions">
+                    <button id="btn-generate" class="btn btn-primary">生成题目</button>
+                    <button id="btn-download" class="btn btn-secondary">下载CSV</button>
+                    <button id="btn-practice" class="btn btn-success">开始练习</button>
+                </div>
+            </div>
+
+            <div class="card" id="result-card" style="display:none;">
+                <h2>生成结果 <span id="gen-info" class="badge"></span></h2>
+                <div id="questions-grid" class="questions-grid"></div>
+            </div>
+
+            <div id="error-msg" class="error-msg" style="display:none;"></div>
+        </main>
+
+        <footer>
+            <p>软件构造课程 - 实验5：软件重构与交付</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/generate.js') }}"></script>
+</body>
+</html>

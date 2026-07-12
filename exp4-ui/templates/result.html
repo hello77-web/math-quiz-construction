@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}练习成绩 - 加减法口算练习{% endblock %}
+
+{% block content %}
+<!-- 标题卡片 -->
+<div class="card header-card">
+    <h1 class="main-title">练习成绩</h1>
+    <p class="subtitle">查看历史练习成绩 | 错题回顾 | 成绩统计</p>
+</div>
+
+<!-- 查询成绩面板 -->
+<div class="card control-panel">
+    <h2 class="section-title">查询成绩</h2>
+    <p class="section-desc">输入最近一次交互练习的会话ID来查看成绩</p>
+    <div class="control-row" style="margin-top: 12px;">
+        <input type="text" id="session-id-input" class="text-input"
+               placeholder="请输入会话ID（从交互练习页面获取）">
+        <button class="btn btn-primary" onclick="loadResult()">查询成绩</button>
+    </div>
+</div>
+
+<!-- 成绩展示区 -->
+<div id="result-display" class="result-container" style="display:none;">
+    <div class="card">
+        <div class="result-header" id="result-header-content"></div>
+        <div class="result-stats" id="result-stats-content"></div>
+        <div class="result-details" id="result-details-content"></div>
+    </div>
+</div>
+
+<!-- 空状态 -->
+<div id="empty-state" class="placeholder">
+    <div class="placeholder-icon">&#128202;</div>
+    <p>输入会话ID查询练习成绩</p>
+    <p class="placeholder-hint">完成交互练习后会获得会话ID</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/result.js') }}"></script>
+{% endblock %}

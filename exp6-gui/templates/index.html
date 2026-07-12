@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>加减法口算练习 - 实验6 GUI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="app">
+        <!-- 左侧导航栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>口算练习</h1>
+                <p class="subtitle">实验6 GUI</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="generate">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">生成练习</span>
+                </button>
+                <button class="nav-item" data-view="practice">
+                    <span class="nav-icon">✏️</span>
+                    <span class="nav-text">交互练习</span>
+                </button>
+                <button class="nav-item" data-view="result">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">查看结果</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>观察者模式 | 事件驱动</p>
+                <p>Canvas图表</p>
+            </div>
+        </aside>
+
+        <!-- 右侧内容区 -->
+        <main class="content">
+            <!-- 生成练习视图 -->
+            <section id="view-generate" class="view active">
+                <div class="panel">
+                    <h2>生成练习题</h2>
+                    <div class="form-row">
+                        <label for="gen-type">运算类型</label>
+                        <select id="gen-type" class="form-select">
+                            {% for t in types %}
+                            <option value="{{ t.value }}">{{ t.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="gen-count">题目数量</label>
+                        <input type="number" id="gen-count" class="form-input" value="10" min="1" max="200">
+                    </div>
+                    <div class="form-actions">
+                        <button id="btn-gen" class="btn btn-primary">生成题目</button>
+                        <button id="btn-gen-practice" class="btn btn-success">生成并练习</button>
+                    </div>
+                </div>
+                <div class="panel" id="gen-result" style="display:none;">
+                    <h2>生成结果 <span id="gen-info" class="badge"></span></h2>
+                    <div id="questions-list" class="questions-grid"></div>
+                </div>
+            </section>
+
+            <!-- 交互练习视图 -->
+            <section id="view-practice" class="view">
+                <div class="panel" id="practice-setup">
+                    <h2>开始练习</h2>
+                    <div class="form-row">
+                        <label for="prac-type">运算类型</label>
+                        <select id="prac-type" class="form-select">
+                            {% for t in types %}
+                            <option value="{{ t.value }}">{{ t.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="prac-count">题目数量</label>
+                        <input type="number" id="prac-count" class="form-input" value="10" min="1" max="200">
+                    </div>
+                    <button id="btn-start-practice" class="btn btn-primary">开始练习</button>
+                </div>
+
+                <div class="panel" id="practice-area" style="display:none;">
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span id="prac-progress-text">0/0</span>
+                            <span id="prac-score">正确: 0 | 错误: 0</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="prac-progress-fill" class="progress-bar-fill" style="width:0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-label" id="prac-q-label">第 1 题</div>
+                        <div class="question-text" id="prac-q-text">— + — = </div>
+                        <div class="answer-row">
+                            <input type="number" id="prac-answer" class="answer-field" placeholder="输入答案">
+                            <button id="btn-submit-answer" class="btn btn-primary btn-lg">提交</button>
+                        </div>
+                    </div>
+
+                    <div id="prac-feedback" class="feedback-box"></div>
+                </div>
+
+                <div class="panel" id="practice-done" style="display:none;">
+                    <h2>练习完成！</h2>
+                    <div id="done-summary"></div>
+                    <div class="form-actions">
+                        <button id="btn-go-result" class="btn btn-success">查看结果</button>
+                        <button id="btn-restart" class="btn btn-primary">再练一次</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 查看结果视图 -->
+            <section id="view-result" class="view">
+                <div class="panel">
+                    <h2>练习结果</h2>
+                    <div id="result-content">
+                        <p class="empty-tip">完成练习后在此查看结果和图表</p>
+                    </div>
+                </div>
+                <div class="panel" id="chart-panel" style="display:none;">
+                    <h2>数据可视化</h2>
+                    <div class="chart-container">
+                        <div class="chart-item">
+                            <h3>正确率分布</h3>
+                            <canvas id="pie-chart" width="300" height="300"></canvas>
+                        </div>
+                        <div class="chart-item">
+                            <h3>每题用时（秒）</h3>
+                            <canvas id="bar-chart" width="500" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 加载JS（顺序重要） -->
+    <script src="{{ url_for('static', filename='js/observer.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/generate-view.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/practice-view.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/result-view.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

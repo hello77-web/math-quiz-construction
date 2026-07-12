@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}首页 - 口算练习系统{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>加减法口算练习系统</h1>
+    <p class="subtitle">基于复用的软件构造 | 工厂方法模式 + 适配器模式</p>
+</div>
+
+<div class="feature-grid">
+    <div class="feature-card" onclick="window.location.href='{{ url_for("export_page") }}'">
+        <div class="feature-icon">📄</div>
+        <h3>习题导出</h3>
+        <p>将练习题导出为Word、CSV、HTML格式，使用工厂方法模式创建导出器</p>
+    </div>
+    <div class="feature-card" onclick="window.location.href='{{ url_for("practice") }}'">
+        <div class="feature-icon">💻</div>
+        <h3>在线练习</h3>
+        <p>通过浏览器获取习题，在线练习，使用Web适配器适配数据格式</p>
+    </div>
+    <div class="feature-card" onclick="window.location.href='{{ url_for("mobile") }}'">
+        <div class="feature-icon">📱</div>
+        <h3>移动端练习</h3>
+        <p>响应式HTML5设计，适配手机屏幕，使用移动端适配器简化数据</p>
+    </div>
+    <div class="feature-card" onclick="window.location.href='{{ url_for("charts") }}'">
+        <div class="feature-icon">📊</div>
+        <h3>图表展示</h3>
+        <p>使用Canvas绘制柱状图和饼图，直观展示练习结果</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>设计模式说明</h2>
+    <div class="pattern-grid">
+        <div class="pattern-card">
+            <h3>工厂方法模式</h3>
+            <p>ExporterFactory 根据格式名称创建对应的导出器（Word/CSV/HTML），调用方无需知道具体类。</p>
+            <pre><code>exporter = ExporterFactory.create_exporter('word')
+exporter.export(exercise, 'output.docx')</code></pre>
+        </div>
+        <div class="pattern-card">
+            <h3>适配器模式</h3>
+            <p>WebExerciseAdapter 和 MobileExerciseAdapter 将Exercise适配为不同平台的JSON格式。</p>
+            <pre><code>adapter = WebExerciseAdapter(exercise)
+data = adapter.adapt()  # Web格式JSON</code></pre>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>支持的导出格式</h2>
+    <div class="format-list">
+        {% for fmt in formats %}
+        <div class="format-item">
+            <span class="format-name">{{ fmt.name }}</span>
+            <span class="format-ext">{{ fmt.extension }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

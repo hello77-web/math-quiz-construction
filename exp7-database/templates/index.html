@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}首页 - 口算练习系统{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>加减法口算练习系统</h1>
+    <p class="subtitle">基于数据库的智能口算练习平台</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ overview.student_count }}</div>
+        <div class="stat-label">注册学生</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ overview.question_count }}</div>
+        <div class="stat-label">题库总数</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ overview.answer_count }}</div>
+        <div class="stat-label">答题记录</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ overview.avg_score }}</div>
+        <div class="stat-label">平均分</div>
+    </div>
+</div>
+
+<div class="feature-grid">
+    <div class="feature-card" onclick="window.location.href='{{ url_for("practice") }}'">
+        <div class="feature-icon">📝</div>
+        <h3>在线练习</h3>
+        <p>从题库随机抽取题目，在线作答，自动批改并记录到数据库</p>
+    </div>
+    <div class="feature-card" onclick="window.location.href='{{ url_for("statistics") }}'">
+        <div class="feature-icon">📊</div>
+        <h3>统计分析</h3>
+        <p>错题率分析、成绩排名、班级统计、运算类型正确率对比</p>
+    </div>
+    <div class="feature-card" onclick="window.location.href='{{ url_for("students") }}'">
+        <div class="feature-icon">👥</div>
+        <h3>学生管理</h3>
+        <p>学生注册、使用记录查看、错题回顾、成绩趋势分析</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>快速注册</h2>
+    <div class="form-row">
+        <input type="text" id="studentName" placeholder="学生姓名" class="input">
+        <input type="text" id="className" placeholder="班级（如：计算机一班）" class="input">
+        <button onclick="registerStudent()" class="btn btn-primary">注册</button>
+    </div>
+    <div id="registerMsg" class="msg"></div>
+</div>
+
+{% if students %}
+<div class="card">
+    <h2>已注册学生</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>姓名</th>
+                <th>班级</th>
+                <th>注册时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.class_name }}</td>
+                <td>{{ s.created_at }}</td>
+                <td><a href="{{ url_for('practice') }}?student_id={{ s.id }}" class="btn btn-sm">开始练习</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function registerStudent() {
+    const name = document.getElementById('studentName').value.trim();
+    const className = document.getElementById('className').value.trim();
+    const msgEl = document.getElementById('registerMsg');
+
+    if (!name) {
+        msgEl.innerHTML = '<span class="error">请输入学生姓名</span>';
+        return;
+    }
+
+    fetch('/api/students/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({name: name, class_name: className})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            msgEl.innerHTML = '<span class="success">' + data.message + '</span>';
+            setTimeout(() => location.reload(), 1000);
+        } else {
+            msgEl.innerHTML = '<span class="error">' + data.error + '</span>';
+        }
+    })
+    .catch(err => msgEl.innerHTML = '<span class="error">请求失败</span>');
+}
+</script>
+{% endblock %}

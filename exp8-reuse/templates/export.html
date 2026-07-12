@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}导出习题 - 口算练习系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>习题导出</h2>
+    <p class="subtitle">使用工厂方法模式创建导出器，支持多种格式输出</p>
+</div>
+
+<div class="card">
+    <h3>导出设置</h3>
+    <div class="form-row">
+        <label>练习类型：</label>
+        <select id="exportType" class="input">
+            {% for t in types %}
+            <option value="{{ t.value }}">{{ t.name }}</option>
+            {% endfor %}
+        </select>
+        <label>题目数量：</label>
+        <select id="exportCount" class="input">
+            <option value="10">10题</option>
+            <option value="20">20题</option>
+            <option value="30">30题</option>
+            <option value="50">50题</option>
+        </select>
+    </div>
+</div>
+
+<div class="card">
+    <h3>选择导出格式</h3>
+    <div class="format-grid">
+        {% for fmt in formats %}
+        <div class="format-card" onclick="exportExercise('{{ fmt.value }}')">
+            <div class="format-icon">
+                {% if fmt.value == 'word' %}📄{% elif fmt.value == 'csv' %}📋{% else %}🌐{% endif %}
+            </div>
+            <h4>{{ fmt.name }}</h4>
+            <p class="format-ext">{{ fmt.extension }}</p>
+            <button class="btn btn-primary btn-sm">导出{{ fmt.name }}</button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div id="exportResult" class="card" style="display:none;">
+    <h3>导出结果</h3>
+    <div id="exportMsg"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script>
+function exportExercise(format) {
+    const type = document.getElementById('exportType').value;
+    const count = parseInt(document.getElementById('exportCount').value);
+    const resultDiv = document.getElementById('exportResult');
+    const msgDiv = document.getElementById('exportMsg');
+
+    msgDiv.innerHTML = '<p class="loading">正在导出' + format + '格式...</p>';
+    resultDiv.style.display = 'block';
+
+    fetch('/api/export', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({format: format, type: type, count: count})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            msgDiv.innerHTML = `
+                <p class="success">✓ ${data.message}</p>
+                <a href="${data.download_url}" class="btn btn-primary" style="margin-top:12px;">下载文件</a>
+            `;
+        } else {
+            msgDiv.innerHTML = '<p class="error">导出失败：' + data.error + '</p>';
+        }
+    })
+    .catch(err => msgDiv.innerHTML = '<p class="error">请求失败</p>');
+}
+</script>
+{% endblock %}

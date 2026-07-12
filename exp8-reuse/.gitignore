@@ -1,0 +1,13 @@
+# 导出文件
+exports/*
+!exports/.gitkeep
+
+# Python缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.idea/
+.vscode/
+*.swp

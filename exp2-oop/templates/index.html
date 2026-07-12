@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验2：面向对象的软件构造 - 加减法口算练习</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-title">软件构造课程</span>
+            <span class="nav-subtitle">实验2：面向对象的软件构造</span>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+        <!-- 标题卡片 -->
+        <div class="card header-card">
+            <h1 class="main-title">100以内加减法口算练习</h1>
+            <p class="subtitle">面向对象设计 | 策略模式 | 迭代器模式 | SOLID原则</p>
+        </div>
+
+        <!-- 控制面板 -->
+        <div class="card control-panel">
+            <div class="control-row">
+                <div class="control-group">
+                    <label for="question-count">题目数量：</label>
+                    <select id="question-count" class="select-input">
+                        <option value="10">10道</option>
+                        <option value="20">20道</option>
+                        <option value="30">30道</option>
+                        <option value="50" selected>50道</option>
+                        <option value="100">100道</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button id="btn-generate" class="btn btn-primary" onclick="generateExercise()">
+                        <span class="btn-icon">&#9881;</span> 生成练习题
+                    </button>
+                    <button id="btn-toggle" class="btn btn-secondary" onclick="toggleAnswer()" disabled>
+                        <span class="btn-icon">&#128065;</span> 显示答案
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状态信息 -->
+        <div id="status-bar" class="status-bar" style="display: none;">
+            <span id="status-text"></span>
+        </div>
+
+        <!-- 练习题展示区 -->
+        <div id="exercise-container" class="exercise-container">
+            <div class="placeholder">
+                <div class="placeholder-icon">&#128221;</div>
+                <p>点击"生成练习题"按钮开始练习</p>
+                <p class="placeholder-hint">采用策略模式 + 迭代器模式实现</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>软件构造课程 - 实验2：面向对象的软件构造 &copy; 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

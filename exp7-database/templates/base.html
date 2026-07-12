@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}口算练习系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="{{ url_for('index') }}">口算练习系统</a>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">首页</a>
+            <a href="{{ url_for('practice') }}" class="{% if request.endpoint == 'practice' %}active{% endif %}">在线练习</a>
+            <a href="{{ url_for('statistics') }}" class="{% if request.endpoint == 'statistics' %}active{% endif %}">统计分析</a>
+            <a href="{{ url_for('students') }}" class="{% if request.endpoint == 'students' %}active{% endif %}">学生管理</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>软件构造 - 实验7：应用数据库 | SQLite + Flask + DAO模式</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

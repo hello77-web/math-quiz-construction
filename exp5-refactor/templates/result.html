@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>练习成绩 - 实验5</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>练习成绩</h1>
+            <nav class="nav-bar">
+                <a href="/" class="nav-link">主页</a>
+                <a href="/generate" class="nav-link">生成练习</a>
+                <a href="/practice" class="nav-link">交互练习</a>
+                <a href="/result" class="nav-link active">查看成绩</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="card" id="result-card">
+                <h2>成绩统计</h2>
+                <div id="result-content">
+                    <p class="info">请先完成一次练习，或在下方输入会话ID查看成绩。</p>
+                </div>
+                <div class="form-group">
+                    <label for="session-id-input">会话ID：</label>
+                    <input type="text" id="session-id-input" class="input" value="{{ session_id }}" placeholder="输入会话ID">
+                    <button id="btn-load-result" class="btn btn-primary">加载成绩</button>
+                </div>
+            </div>
+
+            <div id="error-msg" class="error-msg" style="display:none;"></div>
+        </main>
+
+        <footer>
+            <p>软件构造课程 - 实验5：软件重构与交付</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/result.js') }}"></script>
+</body>
+</html>
