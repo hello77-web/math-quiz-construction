@@ -48,10 +48,12 @@ from src.model.exercise import Exercise
 # 创建Flask应用并初始化数据库
 # ============================
 app = Flask(__name__)
-app.secret_key = 'exp7-database-secret-key'
+app.secret_key = os.environ.get('SECRET_KEY', 'exp7-database-dev-key')
 
 # 初始化数据库（建表 + 示例数据）
-db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quiz.db')
+# 支持通过环境变量 QUIZ_DB_PATH 自定义数据库路径
+db_path = os.environ.get('QUIZ_DB_PATH',
+                         os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quiz.db'))
 db = DatabaseConnection(db_path)
 initializer = DatabaseInitializer()
 initializer.initialize(insert_sample_data=True)
@@ -162,6 +164,9 @@ def api_get_questions():
         count = request.args.get('count', 10, type=int)
         exercise_type = request.args.get('type', 'mixed', type=str)
 
+        # 输入校验：限制题目数量范围
+        count = max(1, min(count, 200))
+
         exercise = exercise_service.generate_exercise(
             count=count,
             exercise_type=exercise_type,
@@ -251,6 +256,7 @@ def api_stats_overview():
 def api_stats_error_rate():
     """错题率统计API"""
     limit = request.args.get('limit', 10, type=int)
+    limit = max(1, min(limit, 100))
     data = statistics_service.get_high_error_questions(limit)
     return jsonify({'success': True, 'data': data})
 
@@ -259,6 +265,7 @@ def api_stats_error_rate():
 def api_stats_ranking():
     """成绩排名API"""
     limit = request.args.get('limit', 20, type=int)
+    limit = max(1, min(limit, 100))
     data = statistics_service.get_student_ranking(limit)
     return jsonify({'success': True, 'data': data})
 
@@ -316,7 +323,7 @@ def main():
     print("  服务器启动中...")
     print("  访问地址: http://127.0.0.1:5007")
     print("=" * 60)
-    app.run(debug=True, host='127.0.0.1', port=5007)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '1') == '1', host='127.0.0.1', port=5007)
 
 
 if __name__ == '__main__':

@@ -30,6 +30,7 @@ class DatabaseConnection:
 
     _instance = None
     _lock = threading.Lock()
+    _db_lock = threading.Lock()  # 数据库操作锁，保护并发读写
 
     def __new__(cls, *args, **kwargs):
         """单例模式：确保全局只有一个实例"""
@@ -81,11 +82,12 @@ class DatabaseConnection:
         """
         conn = self.get_connection()
         try:
-            if params:
-                cursor = conn.execute(sql, params)
-            else:
-                cursor = conn.execute(sql)
-            conn.commit()
+            with self._db_lock:
+                if params:
+                    cursor = conn.execute(sql, params)
+                else:
+                    cursor = conn.execute(sql)
+                conn.commit()
             return cursor
         except sqlite3.Error as e:
             conn.rollback()
@@ -102,11 +104,12 @@ class DatabaseConnection:
         """
         conn = self.get_connection()
         try:
-            if params:
-                cursor = conn.execute(sql, params)
-            else:
-                cursor = conn.execute(sql)
-            return cursor.fetchall()
+            with self._db_lock:
+                if params:
+                    cursor = conn.execute(sql, params)
+                else:
+                    cursor = conn.execute(sql)
+                return cursor.fetchall()
         except sqlite3.Error as e:
             raise RuntimeError(f"查询失败: {e}\nSQL: {sql}")
 
@@ -114,11 +117,12 @@ class DatabaseConnection:
         """查询单条记录"""
         conn = self.get_connection()
         try:
-            if params:
-                cursor = conn.execute(sql, params)
-            else:
-                cursor = conn.execute(sql)
-            return cursor.fetchone()
+            with self._db_lock:
+                if params:
+                    cursor = conn.execute(sql, params)
+                else:
+                    cursor = conn.execute(sql)
+                return cursor.fetchone()
         except sqlite3.Error as e:
             raise RuntimeError(f"查询失败: {e}\nSQL: {sql}")
 

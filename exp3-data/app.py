@@ -37,6 +37,7 @@ from src.service import ExerciseService, GradingService
 # 创建Flask应用实例
 # ============================
 app = Flask(__name__)
+app.secret_key = os.environ.get('SECRET_KEY', 'exp3-data-dev-key')
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 最大上传16MB
 app.config['UPLOAD_FOLDER'] = os.path.join(os.path.dirname(__file__), 'data')
 
@@ -382,4 +383,4 @@ if __name__ == '__main__':
     print("  服务器启动中...")
     print(f"  访问地址: http://127.0.0.1:5003")
     print("=" * 60)
-    app.run(debug=True, host='127.0.0.1', port=5003)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '1') == '1', host='127.0.0.1', port=5003)

@@ -36,7 +36,7 @@ from src.data import DataValidator
 # 创建Flask应用实例
 # ============================
 app = Flask(__name__)
-app.secret_key = 'exp4-ui-secret-key-2026'  # 用于session
+app.secret_key = os.environ.get('SECRET_KEY', 'exp4-ui-dev-key')  # 用于session
 
 # ============================
 # 依赖注入：创建服务实例
@@ -366,4 +366,4 @@ if __name__ == '__main__':
     print("  服务器启动中...")
     print(f"  访问地址: http://127.0.0.1:5004")
     print("=" * 60)
-    app.run(debug=True, host='127.0.0.1', port=5004)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '1') == '1', host='127.0.0.1', port=5004)

@@ -17,6 +17,7 @@ setup(
     author="软件构造课程",
     python_requires=">=3.8",
     packages=find_packages(),
+    py_modules=["app"],
     install_requires=[
         "flask>=2.0.0",
     ],

@@ -6,12 +6,15 @@
 重构后：集中到AppConfig配置类，统一管理，便于修改和维护。
 """
 
+import os
+
 
 class AppConfig:
     """应用配置类
 
     重构：引入配置对象（Introduce Configuration）
     将硬编码的常量集中管理，替代散落在代码中的魔法数字和字符串。
+    支持通过环境变量覆盖默认值，便于生产部署。
     """
 
     # ============================
@@ -19,8 +22,8 @@ class AppConfig:
     # ============================
     HOST = '127.0.0.1'
     PORT = 5005
-    DEBUG = True
-    SECRET_KEY = 'exp5-refactor-secret-key-2026'
+    DEBUG = os.environ.get('FLASK_DEBUG', '1') == '1'
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'exp5-refactor-dev-key')
 
     # ============================
     # 练习配置

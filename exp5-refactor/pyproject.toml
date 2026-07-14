@@ -1,6 +1,6 @@
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "math-quiz-exp5"
@@ -22,6 +22,9 @@ math-quiz = "app:main"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["src*"]
+
+[tool.setuptools]
+py-modules = ["app"]
 
 [tool.setuptools.package-data]
 "*" = ["templates/*.html", "static/css/*.css", "static/js/*.js"]

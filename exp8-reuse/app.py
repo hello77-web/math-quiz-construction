@@ -27,6 +27,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from flask import Flask, render_template, jsonify, request, send_file
+from werkzeug.utils import secure_filename
 
 from src.service.exercise_service import ExerciseService
 from src.service.grading_service import GradingService
@@ -40,7 +41,7 @@ from src.model.exercise import Exercise
 # 创建Flask应用
 # ============================
 app = Flask(__name__)
-app.secret_key = 'exp8-reuse-secret-key'
+app.secret_key = os.environ.get('SECRET_KEY', 'exp8-reuse-dev-key')
 
 # 创建服务实例
 exercise_service = ExerciseService()
@@ -215,10 +216,14 @@ def api_export():
 @app.route('/api/download/<filename>')
 def api_download(filename: str):
     """下载导出的文件"""
-    filepath = os.path.join(EXPORT_DIR, filename)
+    # 安全处理：防止路径遍历攻击
+    safe_filename = secure_filename(filename)
+    if not safe_filename or safe_filename != filename:
+        return jsonify({'success': False, 'error': '无效的文件名'}), 400
+    filepath = os.path.join(EXPORT_DIR, safe_filename)
     if not os.path.exists(filepath):
         return jsonify({'success': False, 'error': '文件不存在'}), 404
-    return send_file(filepath, as_attachment=True, download_name=filename)
+    return send_file(filepath, as_attachment=True, download_name=safe_filename)
 
 
 # ============================
@@ -287,7 +292,7 @@ def main():
     print("  服务器启动中...")
     print("  访问地址: http://127.0.0.1:5008")
     print("=" * 60)
-    app.run(debug=True, host='127.0.0.1', port=5008)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '1') == '1', host='127.0.0.1', port=5008)
 
 
 if __name__ == '__main__':

@@ -12,6 +12,7 @@ from flask import Flask, render_template, jsonify, request
 from src.strategy import AdditionStrategy, SubtractionStrategy
 from src.generator import ExerciseGenerator
 from src.view import ExercisePrinter
+import os
 
 # ============================
 # 依赖注入（Dependency Injection）
@@ -30,6 +31,7 @@ exercise_printer = ExercisePrinter()
 
 # 创建Flask应用实例
 app = Flask(__name__)
+app.secret_key = os.environ.get('SECRET_KEY', 'exp2-oop-dev-key')
 
 
 @app.route('/')
@@ -88,4 +90,4 @@ if __name__ == '__main__':
     print("  服务器启动中...")
     print(f"  访问地址: http://127.0.0.1:5002")
     print("=" * 50)
-    app.run(debug=True, host='127.0.0.1', port=5002)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '1') == '1', host='127.0.0.1', port=5002)

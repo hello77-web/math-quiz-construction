@@ -15,6 +15,8 @@
 import os
 import sys
 import uuid
+import time
+import threading
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -27,7 +29,7 @@ from src.service.grading_service import GradingService
 from src.service.practice_session import PracticeSession
 
 app = Flask(__name__)
-app.secret_key = 'exp6-gui-secret-key-2026'
+app.secret_key = os.environ.get('SECRET_KEY', 'exp6-gui-dev-key')
 
 # 创建服务实例
 exercise_service = ExerciseService()
@@ -35,6 +37,23 @@ grading_service = GradingService()
 
 # 会话存储
 sessions = {}
+_sessions_lock = threading.Lock()
+MAX_SESSIONS = 100
+SESSION_TIMEOUT = 3600  # 会话超时时间（秒）
+
+
+def _cleanup_expired_sessions():
+    """清理过期的会话，防止内存泄漏"""
+    now = time.time()
+    expired = [sid for sid, s in sessions.items()
+               if hasattr(s, '_created_at') and now - s._created_at > SESSION_TIMEOUT]
+    for sid in expired:
+        del sessions[sid]
+
+
+def _create_session_id():
+    """生成会话ID（使用完整UUID避免碰撞）"""
+    return str(uuid.uuid4())
 
 # ============================
 # 页面路由
@@ -95,9 +114,14 @@ def api_practice_start():
             exercise = exercise_service.generate_exercise(count=count, op_type=op_type)
 
         # 创建练习会话（PracticeSession是被观察者）
-        session_id = str(uuid.uuid4())[:8]
-        session = PracticeSession(exercise)
-        sessions[session_id] = session
+        with _sessions_lock:
+            _cleanup_expired_sessions()
+            if len(sessions) >= MAX_SESSIONS:
+                return jsonify({'success': False, 'error': '会话数已达上限，请稍后重试'}), 503
+            session_id = _create_session_id()
+            session = PracticeSession(exercise)
+            session._created_at = time.time()
+            sessions[session_id] = session
 
         return jsonify({
             'success': True,
@@ -148,6 +172,12 @@ def api_practice_submit():
             feedback = (f"错误！{question.operand1} {question.operator} {question.operand2} "
                        f"= {answer.correct_answer}（你的答案：{user_answer}）")
 
+        # 练习完成后自动清理会话，防止内存泄漏
+        is_finished = session.is_finished
+        if is_finished:
+            with _sessions_lock:
+                sessions.pop(session_id, None)
+
         return jsonify({
             'success': True,
             'is_correct': answer.is_correct,
@@ -156,7 +186,7 @@ def api_practice_submit():
             'time_used': answer.time_used,
             'feedback': feedback,
             'state': session.to_dict(),
-            'is_finished': session.is_finished,
+            'is_finished': is_finished,
             # 事件类型供前端观察者分发
             'event_type': 'answer_correct' if answer.is_correct else 'answer_wrong',
         })
@@ -217,4 +247,4 @@ if __name__ == '__main__':
     print("  服务器启动中...")
     print("  访问地址: http://127.0.0.1:5006")
     print("=" * 60)
-    app.run(debug=True, host='127.0.0.1', port=5006)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '1') == '1', host='127.0.0.1', port=5006)

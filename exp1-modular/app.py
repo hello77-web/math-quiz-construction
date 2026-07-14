@@ -8,9 +8,11 @@
 
 from flask import Flask, render_template, jsonify, request
 from src.question_generator import generate_exercise
+import os
 
 # 创建Flask应用实例
 app = Flask(__name__)
+app.secret_key = os.environ.get('SECRET_KEY', 'exp1-modular-dev-key')
 
 
 @app.route('/')
@@ -69,4 +71,4 @@ if __name__ == '__main__':
     print("  服务器启动中...")
     print(f"  访问地址: http://127.0.0.1:5001")
     print("=" * 50)
-    app.run(debug=True, host='127.0.0.1', port=5001)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '1') == '1', host='127.0.0.1', port=5001)
